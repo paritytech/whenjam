@@ -25,12 +25,12 @@ validators and the real network launch.
 
 ### Gray Paper
 
-- [x] **2026-09**: External 0.8 GP audit complete.
-- [ ] **2026-11**: GP 0.8.1 release. This includes the last major changes outside of the PVM; 0.8.1 to 1.0 should only include minor changes, with the exception of changes to complete the PVM gas model.
-- [ ] **2026-12**: GP 0.9 release. This will include the final changes to the PVM gas model and minor changes to address audit findings.
+- [x] **2026-09**: External 0.8 GP audit complete. <!-- #audited-gp-0-8 -->
+- [ ] **2026-11**: GP 0.8.1 release. This includes the last major changes outside of the PVM; 0.8.1 to 1.0 should only include minor changes, with the exception of changes to complete the PVM gas model. <!-- #spec-gp-0-8-1 -->
+- [ ] **2026-12**: GP 0.9 release. This will include the final changes to the PVM gas model and minor changes to address audit findings. <!-- #weights-gp-0-9 -->
 - [ ] **2026-12**: External 1.0 GP audit begins.
-- [ ] **2026-01**: External 1.0 GP audit complete.
-- [ ] **2026-01**: GP "1.0" release. No big changes from 0.8.1 and 0.9; most changes should be fixes, in particular in response to the external audit. Assumed not to contain the networking spec, so it may not actually be called 1.0.
+- [ ] **2027-01**: External 1.0 GP audit complete. <!-- #audited-gp-1-0 -->
+- [ ] **2027-01**: GP "1.0" release. No big changes from 0.8.1 and 0.9; most changes should be fixes, in particular in response to the external audit. Assumed not to contain the networking spec, so it may not actually be called 1.0.
 
 ### Toaster, TART & stress testing
 
@@ -63,14 +63,14 @@ validators and the real network launch.
 - [x] **2026-10**: GP 0.8.0 implemented. GP 0.8.0 in particular included a new PVM gas model and support for changing the validator set size between epochs.
 - [ ] **2026-11**: PolkaJAM implements GP 0.8.1 and is functionally complete except for BEEFY. It is not expected to meet the reliability or performance requirements at this point.
 - [ ] **2026-11**: BEEFY implemented.
-- [ ] **2026-11**: Performance tests exist for the major subsystems: guaranteeing, availability, auditing, finality, block execution.
-- [ ] **2026-12**: 100% capacity stress test runs for 2 days on the Toaster with PolkaJAM validators and chain parameters set as they will be for launch: no node failures, 99% work-package throughput, max 2 blocks finality lag. The planned launch parameters may need adjusting to make this possible.
-- [ ] **2027-01**: PolkaJAM implements GP 1.0.
+- [ ] **2026-11**: Performance tests exist for the major subsystems: guaranteeing, availability, auditing, finality, block execution. <!-- #perftest-subsystems -->
+- [ ] **2026-12**: 100% capacity stress test runs for 2 days on the Toaster with PolkaJAM validators and chain parameters set as they will be for launch: no node failures, 99% work-package throughput, max 2 blocks finality lag. The planned launch parameters may need adjusting to make this possible. <!-- #performance-full-capacity -->
+- [ ] **2027-01**: PolkaJAM implements GP 1.0. <!-- #conformance-gp-1-0 -->
 - [ ] **2027-02**: 100% capacity stress test runs as above, with the addition of ~5000 light nodes.
-- [ ] **2027-02**: Byzantine stress test stable over 2 days.
+- [ ] **2027-02**: Byzantine stress test stable over 2 days. <!-- #reliability-byzantine -->
 - [ ] **TBD**: External PolkaJAM audit.
 
 ### Launch
 
-- [ ] **2027-02**: Public test network with non-Parity validator nodes, running for at least a month prior to the real network launch.
+- [ ] **2027-02**: Public test network with non-Parity validator nodes, running for at least a month prior to the real network launch. <!-- #launch-public-testnet -->
 - [ ] **2027-03**: Real test network launch.

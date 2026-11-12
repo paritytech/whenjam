@@ -1,9 +1,8 @@
 <script>
 	import { resolve } from '$app/paths';
 	import ProjectsList from '#lib/components/ProjectsList.svelte';
-	import GanttChart from '#lib/components/GanttChart.svelte';
+	import MilestoneChart from '#lib/components/MilestoneChart.svelte';
 	import { siteTitle, siteDescription } from '#lib/config.js';
-	import { roadmap } from '#lib/roadmap.js';
 
 	let { data } = $props();
 </script>
@@ -21,7 +20,7 @@
 
 	<section class="home-roadmap" aria-labelledby="roadmap">
 		<h2 id="roadmap" class="section-heading">Roadmap</h2>
-		<GanttChart {...roadmap(data.projects)} />
+		<MilestoneChart {...data.milestones} />
 	</section>
 
 	<div class="abstract">

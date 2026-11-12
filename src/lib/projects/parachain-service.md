@@ -39,7 +39,7 @@ crypto benchmarking plus harness scaffolding.
 
 #### Gate (Phase 1)
 
-- [x] **Specs approved:** Parachain Service spec approved; Cumulus integration spec approved; a crypto host-function shortlist in hand; the harness skeleton standing up.
+- [x] **Specs approved:** Parachain Service spec approved; Cumulus integration spec approved; a crypto host-function shortlist in hand; the harness skeleton standing up. <!-- #spec-parachain-service -->
 
 ### Phase 2: Proof of Concept (M3)
 
@@ -53,7 +53,7 @@ the Gray Paper proposal.
 
 #### Gate (Phase 2)
 
-- [x] **Working PoC:** Register a parachain, have a collator produce a block, validate it, and record the new head, demonstrated end to end on the harness, with the spec audit underway.
+- [x] **Working PoC:** Register a parachain, have a collator produce a block, validate it, and record the new head, demonstrated end to end on the harness, with the spec audit underway. <!-- #poc-parachain-service -->
 
 ### Phase 3: Review & Testnet Experiments (M4–M5)
 
@@ -66,7 +66,7 @@ The code review and the testnet work run in parallel.
 
 #### Gate (Phase 3)
 
-- [ ] **Reviewed + testnet-running:** Codebase reviewed and adjusted; the Parachain Service running in testnet experiments; crypto host-function set decided and the Gray Paper proposal submitted.
+- [ ] **Reviewed + testnet-running:** Codebase reviewed and adjusted; the Parachain Service running in testnet experiments; crypto host-function set decided and the Gray Paper proposal submitted. <!-- #demo-parachain-testnet -->
 
 ### Phase 4: Hardening & Messaging (M6–M12)
 
@@ -82,7 +82,7 @@ This is where most of the production engineering happens.
 #### M9–M11: Messaging (XCMP)
 
 - [ ] Take the external XCMP spec and work out what it needs from the service: the inbound and outbound host functions, the channel state to store, and how message lifetime interacts with the data availability window. Feed any integration concerns back to the spec team.
-- [ ] Demonstrate messages flowing between two parachains on the testnet.
+- [ ] Demonstrate messages flowing between two parachains on the testnet. <!-- #demo-xcmp -->
 
 #### M6+: Code / system audit (external, runs alongside)
 
@@ -91,10 +91,10 @@ This is where most of the production engineering happens.
 
 #### M10–M12: Migration & stabilization (in parallel)
 
-- [ ] Migration prototype: design and prototype the path that moves existing parachains from the relay-chain parachain host to the Parachain Service, handing over their state (ParaId, head data, validation code) and sequencing the cut-over. Demonstrated on the testnet, short of the real mainnet cut-over.
+- [ ] Migration prototype: design and prototype the path that moves existing parachains from the relay-chain parachain host to the Parachain Service, handing over their state (ParaId, head data, validation code) and sequencing the cut-over. Demonstrated on the testnet, short of the real mainnet cut-over. <!-- #migration-parachains -->
 - [ ] Run the full integration test suite.
 - [ ] Do a final pass over the spec.
-- [ ] Close out the audit findings and prepare the audit hand-off.
+- [ ] Close out the audit findings and prepare the audit hand-off. <!-- #audited-parachain-service -->
 
 #### Gate (Phase 4)
 

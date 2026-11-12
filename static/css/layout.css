@@ -89,6 +89,13 @@ img {
 	color: var(--ink-faint);
 }
 
+/* A list item linked to by its id, e.g. from a home page milestone: picked out so it is easy to find */
+.post li:target {
+	border-radius: 3px;
+	background: color-mix(in srgb, var(--accent) 12%, transparent);
+	box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
 /* Post list — a quiet, ruled index in the manner of graypaper.com/news */
 .posts-list {
 	list-style-type: none;

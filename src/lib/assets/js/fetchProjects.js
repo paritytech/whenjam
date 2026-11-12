@@ -21,6 +21,9 @@ export const fetchProjects = () =>
 		.map(toProject)
 		.sort((a, b) => new Date(b.updated) - new Date(a.updated));
 
+/** A project's markdown source, or undefined if no such slug exists. */
+export const projectSource = (slug) => sources[`/src/lib/projects/${slug}.md`];
+
 /** One project with its rendered content, or undefined if no such slug exists. */
 export const fetchProject = (slug) => {
 	const path = `/src/lib/projects/${slug}.md`;
