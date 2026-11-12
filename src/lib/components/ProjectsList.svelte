@@ -10,11 +10,13 @@
 	{#each projects as project (project.slug)}
 		<li>
 			<article>
-				<time class="post-date" datetime={project.updated}>{formatDate(project.updated)}</time>
 				<div class="post-body">
 					<h2>
 						<a href={resolve('/project/[project]', { project: project.slug })}>{project.title}</a>
 					</h2>
+					{#if project.updated}
+					    <p style="font-size: 0.75rem;">Last updated: {formatDate(project.updated)}</p>
+					{/if}
 					{#if project.excerpt}
 						<p>{project.excerpt}</p>
 					{/if}
