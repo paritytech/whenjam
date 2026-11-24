@@ -1,5 +1,5 @@
 import source from '../milestones.md?raw';
-import { parseMilestones } from '../assets/js/parseMilestones.js';
+import { parseMilestones } from './parseMilestones.js';
 import { projectSource } from '../assets/js/fetchProjects.js';
 import { layoutMilestones } from './layoutMilestones.js';
 
@@ -36,7 +36,7 @@ const checkAnchor = (id, { slug, anchor }) => {
  *
  * @param {{ slug: string }[]} projects The project pages.
  */
-export const milestoneChart = async (projects) => {
+export const milestoneChart = (projects) => {
 	const parsed = parseMilestones(source);
 	const page = (slug) => (projects.some((p) => p.slug === slug) ? slug : undefined);
 	const name = (slug) => parsed.projects.find((p) => p.slug === slug)?.name;
@@ -48,7 +48,7 @@ export const milestoneChart = async (projects) => {
 		return m;
 	});
 
-	const layout = await layoutMilestones(milestones, parsed.projects, parsed.edges);
+	const layout = layoutMilestones(milestones, parsed.projects, parsed.edges);
 
 	return {
 		label: 'JAM milestones',

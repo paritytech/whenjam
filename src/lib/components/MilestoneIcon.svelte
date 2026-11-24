@@ -129,6 +129,10 @@
 		overflow: visible;
 	}
 
+	.icon:not(.icon--done) {
+		color: color-mix(in srgb, currentColor 50%, var(--paper));
+	}
+
 	path {
 		fill: none;
 		stroke: currentColor;

@@ -60,12 +60,13 @@ validators and the real network launch.
 - [x] **2026-05**: Disputes extrinsic construction implemented.
 - [x] **2026-07**: WebTransport support implemented.
 - [x] **2026-09**: Warp sync working.
-- [x] **2026-10**: GP 0.8.0 implemented. GP 0.8.0 in particular included a new PVM gas model and support for changing the validator set size between epochs.
-- [ ] **2026-11**: PolkaJAM implements GP 0.8.1 and is functionally complete except for BEEFY. It is not expected to meet the reliability or performance requirements at this point.
+- [x] **2026-10**: GP 0.8.0 implemented. GP 0.8.0 in particular included a new PVM gas model and support for changing the validator set size between epochs. <!-- #conformance-gp-0-8 -->
+- [ ] **2026-11**: PolkaJAM implements GP 0.8.1 and is functionally complete except for BEEFY. It is not expected to meet the reliability or performance requirements at this point. <!-- #conformance-gp-0-8-1 -->
 - [ ] **2026-11**: BEEFY implemented.
 - [ ] **2026-11**: Performance tests exist for the major subsystems: guaranteeing, availability, auditing, finality, block execution. <!-- #perftest-subsystems -->
 - [ ] **2026-12**: 100% capacity stress test runs for 2 days on the Toaster with PolkaJAM validators and chain parameters set as they will be for launch: no node failures, 99% work-package throughput, max 2 blocks finality lag. The planned launch parameters may need adjusting to make this possible. <!-- #performance-full-capacity -->
-- [ ] **2027-01**: PolkaJAM implements GP 1.0. <!-- #conformance-gp-1-0 -->
+- [ ] **2027-01**: PolkaJAM implements GP 1.0.0 <!-- #conformance-gp-1-0 -->
+- [ ] **2027-02**: PolkaJAM implements GP 1.0.1 <!-- #conformance-gp-1-0-1 -->
 - [ ] **2027-02**: 100% capacity stress test runs as above, with the addition of ~5000 light nodes.
 - [ ] **2027-02**: Byzantine stress test stable over 2 days. <!-- #reliability-byzantine -->
 - [ ] **TBD**: External PolkaJAM audit.

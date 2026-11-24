@@ -59,19 +59,30 @@ flowchart LR
     classDef done fill:#95daf3,stroke:#95daf3,color:#131313
     classDef labelled font-weight:bold
 
-    sdk-jam["JAM SDK 1.0 released"]
+    sdk-jam["SDK 1.0"]:::labelled
+    launch-public-testnet["Public testnet"]:::labelled
     launch-jam["JAM launched"]:::labelled
 
-    subgraph polkajam [PolkaJAM]
+    subgraph graypaper [GrayPaper]
         audited-gp-0-8["External GP 0.8 audit complete"]:::done
+        audited-gp-1-0["External GP 1.0 audit complete"]
+        spec-gp-0-8["GP 0.8 released"]:::done
         spec-gp-0-8-1["GP 0.8.1 released"]
+        spec-gp-0-9["GP 0.9 released"]
+        spec-gp-1-0["GP 1.0 released"]:::labelled
+        spec-gp-1-0-1["GP 1.0.1 released"]
+    end
+
+
+    subgraph polkajam [PolkaJAM]
         perftest-subsystems["Performance tests for the major subsystems"]
+        conformance-gp-0-8["PolkaJAM implements GP 0.8"]:::done
+        conformance-gp-0-8-1["PolkaJAM implements GP 0.8.1"]
+        conformance-gp-1-0["PolkaJAM implements GP 1.0"]
+        conformance-gp-1-0-1["PolkaJAM implements GP 1.0.1"]
         weights-gp-0-9["Final PVM gas model (GP 0.9)"]
         performance-full-capacity["Full capacity for 2 days on the Toaster"]
-        audited-gp-1-0["External GP 1.0 audit complete"]
-        conformance-gp-1-0["PolkaJAM implements GP 1.0"]
         reliability-byzantine["Byzantine stress test stable over 2 days"]
-        launch-public-testnet["Public testnet with non-Parity validators"]:::labelled
     end
 
     subgraph parachain-service [Parachain Service]
@@ -79,19 +90,29 @@ flowchart LR
         poc-parachain-service["Working proof of concept"]:::done
         demo-parachain-testnet["Running on a testnet"]
         demo-xcmp["Messages between two parachains"]
-        migration-parachains["Parachain migration prototyped"]
         audited-parachain-service["Code and system audit closed out"]
+        perftest-parachain-migration["Switchover to Parachain Service stress tested"]
     end
 
-    subgraph minimal-relay [Minimal Relay]
-        migration-relay-chain["Functionality migrated off the Relay Chain"]
+    subgraph ahmv2 [Asset Hub Migration v2]
+        conformance-ahmv2["Code complete"]
+        perftest-ahmv2["Migration tested"]
+        migration-ahmv2["Functionality migrated off the Relay Chain"]
     end
 
-    audited-gp-0-8 --> spec-gp-0-8-1 --> weights-gp-0-9 --> audited-gp-1-0 --> conformance-gp-1-0 --> launch-public-testnet
+    spec-gp-0-8 --> audited-gp-0-8 --> spec-gp-0-8-1 --> spec-gp-0-9 --> spec-gp-1-0 --> audited-gp-1-0 --> spec-gp-1-0-1
+
+    spec-gp-0-8 --> conformance-gp-0-8 --> spec-gp-0-8-1 --> conformance-gp-0-8-1 --> spec-gp-1-0 --> conformance-gp-1-0 --> spec-gp-1-0-1 --> conformance-gp-1-0-1 --> launch-public-testnet
+
     perftest-subsystems --> performance-full-capacity --> reliability-byzantine --> launch-public-testnet
+
     spec-parachain-service --> poc-parachain-service --> demo-parachain-testnet --> demo-xcmp --> audited-parachain-service
-    demo-parachain-testnet --> migration-parachains --> audited-parachain-service
-    launch-public-testnet --> migration-parachains
-    conformance-gp-1-0 --> sdk-jam --> launch-jam
-    launch-public-testnet & audited-parachain-service & migration-relay-chain --> launch-jam
+    demo-xcmp --> perftest-parachain-migration
+
+    conformance-gp-1-0 --> sdk-jam
+    weights-gp-0-9 --> launch-public-testnet
+
+    conformance-ahmv2 --> perftest-ahmv2 --> migration-ahmv2 --> perftest-parachain-migration
+    
+    sdk-jam & launch-public-testnet & perftest-parachain-migration & audited-parachain-service --> launch-jam
 ```

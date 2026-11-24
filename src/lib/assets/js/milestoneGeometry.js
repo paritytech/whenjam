@@ -9,7 +9,11 @@ export const ICON = 20;
 export const LABEL_GAP = 6;
 /** Line height of a label, which may wrap onto several lines. */
 export const LABEL_LINE = 13;
-/** Where a box's legend starts, from the box's left border. */
-export const LEGEND_LEFT = 8;
+/** Font size and letter spacing (em) of a label: uppercase Unbounded, like the legends. */
+export const LABEL_FONT = 11;
+export const LABEL_TRACKING = 0.06;
+/** Font size and letter spacing (em) of a box's legend. */
+export const LEGEND_FONT = 10;
+export const LEGEND_TRACKING = 0.08;
 /** Horizontal padding around a box's legend, breaking the border line. */
 export const LEGEND_PADDING = 4;

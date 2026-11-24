@@ -2,7 +2,8 @@
 	A milestone chart: one icon per milestone, project boxes around them, and arrows from each
 	milestone to the ones that depend on it. Positions come from the build-time layout
 	(src/lib/server/layoutMilestones.js), in px from the chart's top left corner; they are drawn
-	in rem so the chart scales with the text.
+	in rem so the chart scales with the text. Boxes are drawn relative to their own left edge, so a
+	legend's `legendX` is from the box's left border.
 
 	The icon shows the milestone's kind, filled in once it is done; a labelled milestone also
 	shows its title beside the icon. A milestone links to its own `href` if it has one (treated
@@ -20,12 +21,15 @@
 		ICON,
 		LABEL_GAP,
 		LABEL_LINE,
-		LEGEND_LEFT,
+		LABEL_FONT,
+		LABEL_TRACKING,
+		LEGEND_FONT,
+		LEGEND_TRACKING,
 		LEGEND_PADDING
 	} from '#lib/assets/js/milestoneGeometry.js';
 
 	/**
-	 * @typedef {{ id: string, name: string, slug?: string, x: number, y: number, width: number, height: number }} Box
+	 * @typedef {{ id: string, name: string, slug?: string, x: number, y: number, width: number, height: number, legendX: number }} Box
 	 * @typedef {Object} Milestone
 	 * @property {string} id Also the anchor of its checklist item on the project page.
 	 * @property {string} title
@@ -97,7 +101,10 @@
 	style:--mark={rem(MARK)}
 	style:--label-gap={rem(LABEL_GAP)}
 	style:--label-line={rem(LABEL_LINE)}
-	style:--legend-left={rem(LEGEND_LEFT)}
+	style:--label-font={rem(LABEL_FONT)}
+	style:--label-tracking="{LABEL_TRACKING}em"
+	style:--legend-font={rem(LEGEND_FONT)}
+	style:--legend-tracking="{LEGEND_TRACKING}em"
 	style:--legend-padding={rem(LEGEND_PADDING)}
 >
 	<div class="milestones__scroll">
@@ -121,10 +128,11 @@
 					{#if box.slug}
 						<a
 							class="milestones__legend"
+							style:left={rem(box.legendX)}
 							href={resolve('/project/[project]', { project: box.slug })}>{box.name}</a
 						>
 					{:else}
-						<span class="milestones__legend">{box.name}</span>
+						<span class="milestones__legend" style:left={rem(box.legendX)}>{box.name}</span>
 					{/if}
 				</div>
 			{/each}
@@ -235,16 +243,15 @@
 	.milestones__legend {
 		position: absolute;
 		top: 0;
-		left: var(--legend-left);
 		padding: 0 var(--legend-padding);
 		max-width: none;
 		transform: translateY(-50%);
 		background: var(--paper);
 		font-family: var(--displayFont);
-		font-size: 0.625rem;
+		font-size: var(--legend-font);
 		font-weight: 500;
 		line-height: 1;
-		letter-spacing: 0.08em;
+		letter-spacing: var(--legend-tracking);
 		text-transform: uppercase;
 		white-space: nowrap;
 		color: var(--ink-faint);
@@ -360,10 +367,10 @@
 		max-width: none;
 		transform: translateY(-50%);
 		font-family: var(--displayFont);
-		font-size: 0.6875rem;
+		font-size: var(--label-font);
 		font-weight: 500;
 		line-height: var(--label-line);
-		letter-spacing: 0.06em;
+		letter-spacing: var(--label-tracking);
 		text-transform: uppercase;
 		color: var(--ink-strong);
 		white-space: nowrap;

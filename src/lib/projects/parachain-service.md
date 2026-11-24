@@ -92,7 +92,7 @@ This is where most of the production engineering happens.
 #### M10–M12: Migration & stabilization (in parallel)
 
 - [ ] Migration prototype: design and prototype the path that moves existing parachains from the relay-chain parachain host to the Parachain Service, handing over their state (ParaId, head data, validation code) and sequencing the cut-over. Demonstrated on the testnet, short of the real mainnet cut-over. <!-- #migration-parachains -->
-- [ ] Run the full integration test suite.
+- [ ] Run the full integration test suite. <!-- #perftest-parachain-migration -->
 - [ ] Do a final pass over the spec.
 - [ ] Close out the audit findings and prepare the audit hand-off. <!-- #audited-parachain-service -->
 
@@ -100,4 +100,4 @@ This is where most of the production engineering happens.
 
 - [ ] **Project exit:** A feature-complete, hardened implementation running on the testnet with
 messaging, the crypto host functions in place, the migration path prototyped, and the code/system
-audit done with its findings addressed.
+audit done with its findings addressed <!-- #ready-parachain-service -->
