@@ -14,8 +14,7 @@
 
 <div class="hero">
 	<h1 class="hero__title">
-		<span>Progress reports</span>
-		<br />on the<br />Join-Accumulate Machine
+		Milestones on the way to JAM
 	</h1>
 
 	<section class="home-roadmap" aria-labelledby="roadmap">
@@ -23,9 +22,11 @@
 		<MilestoneChart {...data.milestones} />
 	</section>
 
-	<div class="abstract">
+	<!--
+	<section class="abstract" aria-labelledby="abstract">
+		<h2 id="abstract" class="section-heading">Abstract</h2>
 		<p>
-			<span class="abstract-word">Abstract.</span> This site exists to share progress on
+			This site exists to share progress on
 			<i>JAM</i> — the Join-Accumulate Machine — a mostly-coherent trustless supercomputer:
 		</p>
 		<ul style="text-align: left;">
@@ -46,9 +47,11 @@
 				end of Q1 2027), so unblocking the Polkadot migration from the Relay Chain to Parachain Service.
 			</li>
 		</ul>
-	</div>
+	</section>
+	 -->
 </div>
 
+<!--
 <section class="home-posts" aria-labelledby="latest-posts">
 	<h2 id="latest-posts" class="section-heading">Projects</h2>
 	<ProjectsList projects={data.projects} />
@@ -56,3 +59,4 @@
 		<a href={resolve('/project')}>All projects</a>
 	</p>
 </section>
+-->

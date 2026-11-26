@@ -99,5 +99,5 @@ This is where most of the production engineering happens.
 #### Gate (Phase 4)
 
 - [ ] **Project exit:** A feature-complete, hardened implementation running on the testnet with
-messaging, the crypto host functions in place, the migration path prototyped, and the code/system
-audit done with its findings addressed <!-- #ready-parachain-service -->
+      messaging, the crypto host functions in place, the migration path prototyped, and the code/system
+      audit done with its findings addressed <!-- #ready-parachain-service -->

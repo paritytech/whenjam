@@ -2,6 +2,7 @@ import source from '../milestones.md?raw';
 import { parseMilestones } from './parseMilestones.js';
 import { projectSource } from '../assets/js/fetchProjects.js';
 import { layoutMilestones } from './layoutMilestones.js';
+import { checklistItem } from './checklistItems.js';
 
 const TASK = /^\s*[-*+]\s+\[[ xX]\]\s/;
 const PROJECT_LINK = /^\/project\/([a-z0-9-]+)#([A-Za-z0-9-]+)$/;
@@ -32,7 +33,9 @@ const checkAnchor = (id, { slug, anchor }) => {
  * props for <MilestoneChart>. Positions are in px from the chart's top left corner.
  *
  * A box or milestone has a `slug` only when its project has a page; a milestone's `href` is
- * the URL from its `click` line, used as written. Milestones are in left-to-right order.
+ * the URL from its `click` line, used as written. A milestone that links to a checklist item
+ * has that item's text in `item`, as inline nodes, and the item's page in `target`.
+ * Milestones are in left-to-right order.
  *
  * @param {{ slug: string }[]} projects The project pages.
  */
@@ -44,8 +47,9 @@ export const milestoneChart = (projects) => {
 	const milestones = parsed.milestones.map((m) => {
 		const href = parsed.links.get(m.id);
 		const target = projectTarget(m.id, href, page(m.project));
-		if (target) checkAnchor(m.id, target);
-		return m;
+		if (!target) return m;
+		checkAnchor(m.id, target);
+		return { ...m, target, item: checklistItem(target.slug, target.anchor) };
 	});
 
 	const layout = layoutMilestones(milestones, parsed.projects, parsed.edges);

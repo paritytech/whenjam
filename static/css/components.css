@@ -10,13 +10,6 @@
 	margin: 0;
 }
 
-.abstract .abstract-word {
-	font-variant: small-caps;
-	font-weight: bold;
-	letter-spacing: 0.02em;
-	color: var(--ink-strong);
-}
-
 .callout {
 	margin: 2rem 0;
 	padding: 1.5rem;

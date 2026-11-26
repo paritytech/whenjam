@@ -15,7 +15,7 @@
 						<a href={resolve('/project/[project]', { project: project.slug })}>{project.title}</a>
 					</h2>
 					{#if project.updated}
-					    <p style="font-size: 0.75rem;">Last updated: {formatDate(project.updated)}</p>
+						<p style="font-size: 0.75rem;">Last updated: {formatDate(project.updated)}</p>
 					{/if}
 					{#if project.excerpt}
 						<p>{project.excerpt}</p>

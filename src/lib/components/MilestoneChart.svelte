@@ -6,9 +6,11 @@
 	legend's `legendX` is from the box's left border.
 
 	The icon shows the milestone's kind, filled in once it is done; a labelled milestone also
-	shows its title beside the icon. A milestone links to its own `href` if it has one (treated
-	as external to the app), else to its checklist item on its project's page when the project
-	has a `slug`. Every milestone can be focused to show its title in a tooltip.
+	shows its title beside the icon. Every milestone can be focused to show its title in a
+	tooltip, and selected to show its details in the panel below the chart: its project, kind and
+	state, the text of its checklist item, and a link to that item on its project's page, or to
+	its own `href` (treated as external to the app). Every panel is in the prerendered HTML; only
+	the selected one is shown.
 
 	Links to a checklist item do a full page load: the client router changes the URL without
 	setting `:target`, and scrolls while the page transition still shows the old page, so the
@@ -16,7 +18,7 @@
 -->
 <script>
 	import { resolve } from '$app/paths';
-	import MilestoneIcon, { kinds } from '#lib/components/MilestoneIcon.svelte';
+	import MilestoneIcon from '#lib/components/MilestoneIcon.svelte';
 	import {
 		ICON,
 		LABEL_GAP,
@@ -41,6 +43,9 @@
 	 * @property {string} [project] Project name.
 	 * @property {string} [slug] Project page.
 	 * @property {string} [href]
+	 * @property {{ slug: string, anchor: string }} [target] The checklist item it links to.
+	 * @property {InlineNode[]} [item] The checklist item's text.
+	 * @typedef {{ text: string } | { tag: string, href?: string, children: InlineNode[] }} InlineNode
 	 * @typedef {{ from: string, to: string, points: [number, number][] }} Edge
 	 * @typedef {Object} Props
 	 * @property {number} width
@@ -64,7 +69,33 @@
 
 	const rem = (px) => `${px / 16}rem`;
 
-	const used = $derived(Object.keys(kinds).filter((k) => milestones.some((m) => m.kind === k)));
+	/** @type {string | undefined} */
+	let selected = $state();
+
+	const toggle = (id) => {
+		selected = selected === id ? undefined : id;
+	};
+
+	/** @type {HTMLElement | undefined} */
+	let figure = $state();
+	/** @type {HTMLElement | undefined} */
+	let panel = $state();
+
+	/**
+	 * Clears the selection. Focus inside the panel goes back to the selected mark first, as the
+	 * panel content holding it is about to be hidden.
+	 */
+	const clearOnEscape = (event) => {
+		if (event.defaultPrevented || event.key !== 'Escape' || !selected) return;
+		if (panel?.contains(document.activeElement)) {
+			figure?.querySelector('.milestones__mark[aria-pressed="true"]')?.focus();
+		}
+		selected = undefined;
+	};
+
+	/** Panel heading: project, title and state, e.g. "Parachain Service: Working proof of concept · Achieved". */
+	const headingOf = (m) =>
+		`${m.project ? `${m.project}: ` : ''}${m.title} · ${m.done ? 'Achieved' : 'Not yet achieved'}`;
 
 	/** Accessible name: project, title and state, e.g. "PolkaJAM: GP 0.8.1 released, done". */
 	const nameOf = (m) => `${m.project ? `${m.project}: ` : ''}${m.title}${m.done ? ', done' : ''}`;
@@ -94,7 +125,18 @@
 	};
 </script>
 
+<svelte:window onkeydown={clearOnEscape} />
+
+{#snippet inline(nodes)}
+	{#each nodes as node, i (i)}{#if 'text' in node}{node.text}{:else if node.tag === 'a'}<a
+				href={node.href}
+				rel="external">{@render inline(node.children)}</a
+			>{:else}<svelte:element this={node.tag}>{@render inline(node.children)}</svelte:element
+			>{/if}{/each}
+{/snippet}
+
 <figure
+	bind:this={figure}
 	class="milestones"
 	aria-label={label}
 	style:--icon={rem(ICON)}
@@ -141,30 +183,19 @@
 				{#each milestones as m (m.id)}
 					{@const name = nameOf(m)}
 					<li class="milestones__milestone" style:left={rem(m.x)} style:top={rem(m.y)}>
-						{#snippet mark()}
-							<span class="milestones__icon">
+						<button
+							type="button"
+							class="milestones__mark"
+							aria-label={name}
+							aria-pressed={selected === m.id}
+							onclick={() => toggle(m.id)}
+							><span class="milestones__icon">
 								<MilestoneIcon kind={m.kind} done={m.done} />
 							</span>
 							<span class="milestones__tooltip milestones__tooltip--{align(m)}" aria-hidden="true"
 								>{m.title}</span
-							>
-						{/snippet}
-						{#if m.href}
-							<a class="milestones__mark" href={m.href} rel="external" aria-label={name}
-								>{@render mark()}</a
-							>
-						{:else if m.slug}
-							<a
-								class="milestones__mark"
-								href={resolve(`/project/[project]#${m.id}`, { project: m.slug })}
-								data-sveltekit-reload
-								aria-label={name}>{@render mark()}</a
-							>
-						{:else}
-							<button type="button" class="milestones__mark" aria-label={name}
-								>{@render mark()}</button
-							>
-						{/if}
+							></button
+						>
 						{#if m.lines.length}
 							<span class="milestones__label" aria-hidden="true">
 								{#each m.lines as line, i (i)}
@@ -178,18 +209,27 @@
 		</div>
 	</div>
 
-	<ul class="milestones__key" aria-label="Key">
-		{#each used as kind (kind)}
-			<li>
-				<span class="milestones__key-icon"><MilestoneIcon {kind} /></span>
-				{kinds[kind].name}
-			</li>
+	<div class="milestones__panel" aria-live="polite" bind:this={panel}>
+		<p class="milestones__hint" hidden={selected !== undefined}>Click on an icon to learn more.</p>
+		{#each milestones as m (m.id)}
+			<div class="milestones__detail" hidden={selected !== m.id}>
+				<p class="milestones__heading">{headingOf(m)}</p>
+				{#if m.item || m.target || m.href}
+					<p>
+						{#if m.item}{@render inline(m.item)}{/if}
+						{#if m.target}
+							<a
+								href={resolve(`/project/[project]#${m.target.anchor}`, { project: m.target.slug })}
+								data-sveltekit-reload>More on the {m.project} page</a
+							>
+						{:else if m.href}
+							<a href={m.href} rel="external">More details</a>
+						{/if}
+					</p>
+				{/if}
+			</div>
 		{/each}
-		<li>
-			<span class="milestones__key-icon"><MilestoneIcon done /></span>
-			Achieved
-		</li>
-	</ul>
+	</div>
 </figure>
 
 <style>
@@ -206,6 +246,17 @@
 		 */
 		padding: 1.5rem 0.25rem 0.25rem;
 		margin-top: -0.75rem;
+	}
+
+	/* Readers on a wide screen should see the whole chart without scrolling it. */
+	@media (min-width: 48rem) {
+		.milestones__scroll {
+			width: max-content;
+			min-width: 100%;
+			max-width: calc(100vw - 2rem);
+			margin-left: 50%;
+			translate: -50%;
+		}
 	}
 
 	.milestones__plot {
@@ -293,7 +344,7 @@
 		font: inherit;
 		letter-spacing: normal;
 		text-decoration: none;
-		cursor: default;
+		cursor: pointer;
 	}
 
 	/* Inside the mark, so the ring stays clear of the border of a box around it. */
@@ -305,17 +356,25 @@
 	 * Raised while its tooltip shows: the tooltip lives inside the mark, so the mark itself has
 	 * to rise above the icons and labels drawn after it.
 	 */
-	.milestones__mark:hover,
 	.milestones__mark:focus-visible {
 		z-index: 1;
 	}
 
-	a.milestones__mark {
-		cursor: pointer;
+	/* Touch browsers keep :hover after a tap, which would leave the tooltip stuck open. */
+	@media (hover: hover) {
+		.milestones__mark:hover {
+			z-index: 1;
+			color: var(--ink-strong);
+		}
+
+		.milestones__mark:hover .milestones__tooltip {
+			display: block;
+		}
 	}
 
-	a.milestones__mark:hover {
-		color: var(--ink-strong);
+	.milestones__mark[aria-pressed='true'] {
+		background: color-mix(in srgb, var(--accent) 18%, transparent);
+		box-shadow: inset 0 0 0 1.5px var(--accent);
 	}
 
 	.milestones__icon {
@@ -342,7 +401,6 @@
 		pointer-events: none;
 	}
 
-	.milestones__mark:hover .milestones__tooltip,
 	.milestones__mark:focus-visible .milestones__tooltip {
 		display: block;
 	}
@@ -380,33 +438,24 @@
 		display: block;
 	}
 
-	.milestones__key {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.5rem 1.25rem;
-		list-style: none;
+	.milestones__panel {
+		min-height: 7rem;
 		margin: 1.25rem 0 0;
-		padding: 0;
-		font-family: var(--displayFont);
-		font-size: 0.625rem;
-		font-weight: 500;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		padding: 1rem 0 0;
+		border-top: 1px solid var(--rule);
+		color: var(--ink);
+	}
+
+	.milestones__panel p {
+		margin: 0 0 0.5rem;
+	}
+
+	.milestones__hint {
 		color: var(--ink-faint);
 	}
 
-	.milestones__key li {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-		margin: 0;
-	}
-
-	.milestones__key-icon {
-		width: 1rem;
-		height: 1rem;
-		flex: none;
-		color: var(--accent);
+	.milestones__heading {
+		color: var(--ink-strong);
+		font-weight: bold;
 	}
 </style>

@@ -59,29 +59,27 @@ flowchart LR
     classDef done fill:#95daf3,stroke:#95daf3,color:#131313
     classDef labelled font-weight:bold
 
-    sdk-jam["SDK 1.0"]:::labelled
-    launch-public-testnet["Public testnet"]:::labelled
-    launch-jam["JAM launched"]:::labelled
+    sdk-jam["SDK 1.0 released"]:::labelled
+    launch-public-testnet["JAM public testnet launched"]:::labelled
+    launch-jam["JAM 1.0 launched"]:::labelled
 
     subgraph graypaper [GrayPaper]
-        audited-gp-0-8["External GP 0.8 audit complete"]:::done
-        audited-gp-1-0["External GP 1.0 audit complete"]
         spec-gp-0-8["GP 0.8 released"]:::done
+        audited-gp-0-8["External GP 0.8 audit complete"]:::done
         spec-gp-0-8-1["GP 0.8.1 released"]
         spec-gp-0-9["GP 0.9 released"]
+        audited-gp-1-0["GP 1.0 external audit complete"]
         spec-gp-1-0["GP 1.0 released"]:::labelled
-        spec-gp-1-0-1["GP 1.0.1 released"]
     end
 
-
     subgraph polkajam [PolkaJAM]
-        perftest-subsystems["Performance tests for the major subsystems"]
+        conformance-gp-0-7-2["PolkaJAM implements GP 0.7.2"]:::done
         conformance-gp-0-8["PolkaJAM implements GP 0.8"]:::done
         conformance-gp-0-8-1["PolkaJAM implements GP 0.8.1"]
+        weights-gp-0-9["Final PVM gas model"]
         conformance-gp-1-0["PolkaJAM implements GP 1.0"]
-        conformance-gp-1-0-1["PolkaJAM implements GP 1.0.1"]
-        weights-gp-0-9["Final PVM gas model (GP 0.9)"]
-        performance-full-capacity["Full capacity for 2 days on the Toaster"]
+        audited-JAM-external["PolkaJAM external audit complete"]
+        performance-full-capacity["Full capacity stress test performant over 2 days"]
         reliability-byzantine["Byzantine stress test stable over 2 days"]
     end
 
@@ -90,29 +88,26 @@ flowchart LR
         poc-parachain-service["Working proof of concept"]:::done
         demo-parachain-testnet["Running on a testnet"]
         demo-xcmp["Messages between two parachains"]
-        audited-parachain-service["Code and system audit closed out"]
+        audited-parachain-service["Parachain Service audit complete"]
         perftest-parachain-migration["Switchover to Parachain Service stress tested"]
     end
 
-    subgraph ahmv2 [Asset Hub Migration v2]
+    subgraph ahmv2 [AHM v2]
         conformance-ahmv2["Code complete"]
-        perftest-ahmv2["Migration tested"]
+        perftest-ahmv2["Migration stress tested"]
         migration-ahmv2["Functionality migrated off the Relay Chain"]
     end
 
-    spec-gp-0-8 --> audited-gp-0-8 --> spec-gp-0-8-1 --> spec-gp-0-9 --> spec-gp-1-0 --> audited-gp-1-0 --> spec-gp-1-0-1
+    spec-gp-0-8 --> audited-gp-0-8 & conformance-gp-0-8 --> spec-gp-0-8-1 --> conformance-gp-0-8-1 --> spec-gp-0-9 --> audited-gp-1-0 --> spec-gp-1-0 --> conformance-gp-1-0
+    conformance-gp-0-7-2 --> conformance-gp-0-8 --> conformance-gp-0-8-1 --> conformance-gp-1-0
+    conformance-gp-0-7-2 --> weights-gp-0-9 --> spec-gp-0-9
+    conformance-gp-1-0 --> audited-JAM-external & reliability-byzantine & performance-full-capacity --> launch-public-testnet
 
-    spec-gp-0-8 --> conformance-gp-0-8 --> spec-gp-0-8-1 --> conformance-gp-0-8-1 --> spec-gp-1-0 --> conformance-gp-1-0 --> spec-gp-1-0-1 --> conformance-gp-1-0-1 --> launch-public-testnet
+    spec-parachain-service --> poc-parachain-service --> demo-parachain-testnet --> demo-xcmp --> audited-parachain-service --> perftest-parachain-migration
 
-    perftest-subsystems --> performance-full-capacity --> reliability-byzantine --> launch-public-testnet
-
-    spec-parachain-service --> poc-parachain-service --> demo-parachain-testnet --> demo-xcmp --> audited-parachain-service
-    demo-xcmp --> perftest-parachain-migration
-
-    conformance-gp-1-0 --> sdk-jam
-    weights-gp-0-9 --> launch-public-testnet
+    audited-JAM-external --> sdk-jam
 
     conformance-ahmv2 --> perftest-ahmv2 --> migration-ahmv2 --> perftest-parachain-migration
-    
-    sdk-jam & launch-public-testnet & perftest-parachain-migration & audited-parachain-service --> launch-jam
+
+    sdk-jam & launch-public-testnet & perftest-parachain-migration --> launch-jam
 ```
